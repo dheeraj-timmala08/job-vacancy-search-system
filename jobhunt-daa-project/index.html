@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOBHUNT – Job Vacancy Search System Using Searching Algorithms</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==============================================================
+       HEADER & NAVIGATION BAR
+       ============================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="logo-badge">JH</span>
+        <span>JOB<span class="logo-accent">HUNT</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active-nav" data-nav="home">Home</a></li>
+          <li><a href="#jobs" class="nav-link" data-nav="jobs">Find Jobs</a></li>
+          <li>
+            <a href="#algorithms" class="nav-link" data-nav="algorithms">
+              DAA Algorithms <span class="nav-tag-daa">LAB</span>
+            </a>
+          </li>
+          <li><a href="#saved" class="nav-link" data-nav="saved">Saved Jobs</a></li>
+          <li><a href="#about" class="nav-link" data-nav="about">About Project</a></li>
+          <li><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Bookmark quick button -->
+        <button class="btn-icon-nav" id="nav-saved-btn" title="Saved Jobs" data-nav="saved">
+          <span>★</span>
+          <span class="badge-counter" id="saved-jobs-count-badge" style="display:none;">0</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="btn-icon-nav" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <span id="theme-icon">☀️</span>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link" data-nav="home">Home</a></li>
+        <li><a href="#jobs" class="mobile-nav-link" data-nav="jobs">Find Jobs</a></li>
+        <li><a href="#algorithms" class="mobile-nav-link" data-nav="algorithms">DAA Algorithms Lab</a></li>
+        <li><a href="#saved" class="mobile-nav-link" data-nav="saved">Saved Jobs</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-nav="about">About Project</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==============================================================
+       MAIN ROUTER VIEWS CONTAINER
+       ============================================================== -->
+  <main class="main-content">
+
+    <!-- ============================================================
+         VIEW 1: HOME PAGE
+         ============================================================ -->
+    <section class="page-view active-view" id="view-home">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-badge-pill">
+          <span>⚡ College DAA Academic Project</span> • <span>Linear &amp; Binary Search Engine</span>
+        </div>
+
+        <h1 class="hero-title">
+          Find Your <span class="logo-accent">Dream Job</span> With Algorithmic Precision
+        </h1>
+
+        <p class="hero-subtitle">
+          A high-performance job vacancy discovery platform demonstrating the practical application of 
+          Data Structures and Algorithms (DAA) in real-world recruitment systems.
+        </p>
+
+        <!-- Hero Search Bar -->
+        <div class="hero-search-card">
+          <div class="search-field-group">
+            <span class="field-icon">🔍</span>
+            <input type="text" id="hero-title-input" placeholder="Job title, skills, or company (e.g. SDE, AI, Google)...">
+          </div>
+          <div class="search-field-group" style="max-width: 260px;">
+            <span class="field-icon">📍</span>
+            <select id="hero-location-select">
+              <option value="all">All Locations</option>
+            </select>
+          </div>
+          <button class="btn-primary" id="hero-search-btn">
+            <span>Search Jobs</span> →
+          </button>
+        </div>
+
+        <!-- Live Statistics Counter -->
+        <div class="container" style="padding-top:0; padding-bottom:0;">
+          <div class="stats-bar-grid">
+            <div class="stat-item-card">
+              <div class="stat-number" id="stat-jobs-count">36+</div>
+              <div class="stat-label">Active Job Openings</div>
+            </div>
+            <div class="stat-item-card">
+              <div class="stat-number" id="stat-companies-count">25+</div>
+              <div class="stat-label">Top Tech Companies</div>
+            </div>
+            <div class="stat-item-card">
+              <div class="stat-number" id="stat-locations-count">8+</div>
+              <div class="stat-label">Hubs &amp; Remote</div>
+            </div>
+            <div class="stat-item-card">
+              <div class="stat-number" id="stat-avg-salary">₹24 LPA</div>
+              <div class="stat-label">Average Annual Package</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Explore Opportunities</span>
+          <h2 class="section-title">Popular Job Domains</h2>
+          <p class="section-desc">Browse specialized vacancies curated across high-growth engineering and technology verticals.</p>
+        </div>
+        <div class="category-grid" id="home-category-grid"></div>
+
+        <!-- DAA Banner Feature Showcase -->
+        <div class="daa-feature-banner">
+          <div class="daa-banner-content">
+            <h3>Interactive DAA Algorithm Lab</h3>
+            <p>
+              Witness how Linear Search \(O(n)\) scans linearly while Binary Search \(O(\log n)\) cuts 
+              the search space by 50% each iteration on 36+ real job records with live pointer tracking.
+            </p>
+          </div>
+          <a href="#algorithms" class="btn-primary" data-nav="algorithms">
+            Launch Algorithm Lab 🚀
+          </a>
+        </div>
+
+        <!-- Featured Jobs -->
+        <div class="section-header" style="margin-top: 4rem;">
+          <span class="section-tag">Handpicked Openings</span>
+          <h2 class="section-title">Featured Vacancies</h2>
+          <p class="section-desc">Top recruitment openings with competitive packages and verified employers.</p>
+        </div>
+        <div class="jobs-grid" id="featured-jobs-grid"></div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="#jobs" class="btn-secondary" data-nav="jobs" style="padding: 0.9rem 2.2rem; font-size: 1.05rem;">
+            Explore All 36+ Jobs →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: JOB SEARCH & FILTER PAGE
+         ============================================================ -->
+    <section class="page-view" id="view-jobs">
+      <div class="container">
+        <!-- Search History Bar -->
+        <div class="history-section-wrapper">
+          <div class="history-header">
+            <span>Recent Searches:</span>
+            <button class="btn-text-action" id="btn-clear-history">Clear History</button>
+          </div>
+          <div class="search-history-container" id="search-history-container"></div>
+        </div>
+
+        <div class="search-page-layout">
+          <!-- Left Sidebar Filters -->
+          <aside class="filters-sidebar">
+            <div class="filters-sidebar-header">
+              <h3>Filter Vacancies</h3>
+              <button class="btn-text-action" id="btn-clear-filters">Reset All</button>
+            </div>
+
+            <!-- Keyword Search -->
+            <div class="filter-group">
+              <label for="filter-search-input">Search Title, Company, Skill</label>
+              <input type="text" id="filter-search-input" placeholder="e.g. SDE, React, Amazon...">
+            </div>
+
+            <!-- Location Filter -->
+            <div class="filter-group">
+              <label for="filter-location-select">Location</label>
+              <select id="filter-location-select">
+                <option value="all">All Locations</option>
+              </select>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <label for="filter-category-select">Domain / Category</label>
+              <select id="filter-category-select">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <!-- Experience Level Filter -->
+            <div class="filter-group">
+              <label for="filter-experience-select">Experience Level</label>
+              <select id="filter-experience-select">
+                <option value="all">All Levels</option>
+                <option value="Entry Level">Entry Level (0-2 yrs)</option>
+                <option value="Mid Level">Mid Level (2-5 yrs)</option>
+                <option value="Senior Level">Senior Level (5+ yrs)</option>
+              </select>
+            </div>
+
+            <!-- Work Mode -->
+            <div class="filter-group">
+              <label for="filter-type-select">Work Mode</label>
+              <select id="filter-type-select">
+                <option value="all">All Modes</option>
+                <option value="Full-time">Full-time Onsite</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+
+            <!-- Salary Range Slider -->
+            <div class="filter-group">
+              <div class="salary-range-label">
+                <label>Minimum Package:</label>
+                <span id="filter-salary-val" style="font-weight:800; color:var(--primary);">All</span>
+              </div>
+              <input type="range" id="filter-salary-slider" class="salary-slider-input" min="0" max="40" step="2" value="0">
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+                <span>₹0 LPA</span>
+                <span>₹40+ LPA</span>
+              </div>
+            </div>
+
+            <!-- Recently Viewed Drawer Section in Sidebar -->
+            <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+              <h4 style="font-size: 0.95rem; font-weight:700; margin-bottom: 0.85rem;">Recently Viewed Jobs</h4>
+              <div id="recently-viewed-list">
+                <p class="recent-empty-text">Jobs you view will appear here</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Results Section -->
+          <div class="search-results-main">
+            <div class="search-results-header">
+              <div class="results-count-text" id="results-count-text">
+                Showing 36 of 36 Job Vacancies
+              </div>
+              <div class="search-sort-container">
+                <label for="filter-sort-select">Sort By:</label>
+                <select id="filter-sort-select" style="padding: 0.4rem 0.8rem;">
+                  <option value="featured">Featured First</option>
+                  <option value="salary-desc">Salary: High to Low</option>
+                  <option value="salary-asc">Salary: Low to High</option>
+                  <option value="title-asc">Title: A to Z</option>
+                  <option value="title-desc">Title: Z to A</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- No Results Notification State -->
+            <div class="no-results-state" id="no-results-state" style="display:none;">
+              <div class="no-results-icon">🔎</div>
+              <h3 class="no-results-title">No Matching Jobs Found</h3>
+              <p class="no-results-desc">
+                We couldn't find any job vacancies matching your active filter criteria. Try adjusting your keyword search, clearing location filters, or lowering the minimum salary.
+              </p>
+              <button class="btn-primary" onclick="window.app.resetFilters()">Reset All Filters</button>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div class="jobs-grid" id="jobs-results-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: DAA ALGORITHMS PAGE (CORE ACADEMIC VISUALIZER)
+         ============================================================ -->
+    <section class="page-view" id="view-algorithms">
+      <div class="container">
+        <div class="algo-header-wrapper">
+          <span class="section-tag">College DAA Academic Demonstration</span>
+          <h2 class="section-title">Searching Algorithms Laboratory</h2>
+          <p class="section-desc">
+            Explore step-by-step executions of <strong>Linear Search</strong> and <strong>Binary Search</strong> 
+            on the live 36-record job database. Trace active variables, memory pointers, and asymptotic performance.
+          </p>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="algo-tabs-bar">
+          <button class="algo-tab-btn active" data-algo="linear">
+            <span>1️⃣</span> Linear Search \(O(n)\)
+          </button>
+          <button class="algo-tab-btn" data-algo="binary">
+            <span>2️⃣</span> Binary Search \(O(\log n)\)
+          </button>
+          <button class="algo-tab-btn" data-algo="compare">
+            <span>⚖️</span> Comparative Workbench &amp; Race
+          </button>
+        </div>
+
+        <!-- --------------------------------------------------------
+             SECTION A: LINEAR SEARCH VISUALIZER
+             -------------------------------------------------------- -->
+        <div class="algo-section active-section" id="section-linear">
+          <div class="visualizer-card">
+            <!-- Controls Bar -->
+            <div class="vis-controls-header">
+              <div class="vis-search-group">
+                <input type="text" id="linear-search-input" placeholder="Type job title to search in Linear mode...">
+                <button class="btn-ctrl btn-ctrl-primary" id="btn-lin-start-search">Inspect Job</button>
+              </div>
+
+              <div class="vis-btn-row">
+                <button class="btn-ctrl" id="btn-lin-prev" title="Step Backward">⏮ Prev</button>
+                <button class="btn-ctrl btn-ctrl-primary" id="btn-lin-play">▶ Play</button>
+                <button class="btn-ctrl" id="btn-lin-next" title="Step Forward">⏭ Next</button>
+                <button class="btn-ctrl" id="btn-lin-reset" title="Reset to Start">↺ Reset</button>
+
+                <div class="speed-control-wrapper">
+                  <span>Speed:</span>
+                  <input type="range" id="linear-speed-slider" class="speed-slider" min="200" max="1500" step="100" value="600">
+                  <span id="linear-speed-val">600ms</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="presets-row" id="linear-presets">
+              <span class="preset-label">Quick Test Cases:</span>
+              <button class="preset-chip" data-preset="best">🎯 Best Case (Index 0)</button>
+              <button class="preset-chip" data-preset="worst">⏳ Worst Case (Last Index)</button>
+              <button class="preset-chip" data-preset="notfound">❌ Absent Case (Not Found)</button>
+              <button class="preset-chip" data-preset="random">🎲 Random Job Record</button>
+            </div>
+
+            <!-- Terminal Status Message -->
+            <div class="algo-status-terminal">
+              <div class="terminal-title-bar">
+                <div class="terminal-dots">
+                  <span class="term-dot dot-red"></span>
+                  <span class="term-dot dot-yellow"></span>
+                  <span class="term-dot dot-green"></span>
+                </div>
+                <span>Linear Search Execution Console • Sequential Scan</span>
+              </div>
+              <div id="linear-log-message">Ready to initialize search...</div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="vis-progress-track">
+              <div class="vis-progress-fill" id="lin-progress-bar"></div>
+            </div>
+
+            <!-- Metrics Counters -->
+            <div class="vis-stats-row">
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Comparisons Made</div>
+                <div class="vis-stat-val text-linear" id="lin-stat-comparisons">0</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Current Index (i)</div>
+                <div class="vis-stat-val" id="lin-stat-current-idx">—</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Step Sequence</div>
+                <div class="vis-stat-val" id="lin-stat-step-num">0 / 0</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Remaining Items</div>
+                <div class="vis-stat-val" id="lin-stat-remaining">36</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Time Complexity</div>
+                <div class="vis-stat-val badge-complexity badge-on">O(n)</div>
+              </div>
+            </div>
+
+            <!-- Array Grid Container -->
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem; color:var(--text-secondary);">
+              Unsorted Job Record Array (Sequential Evaluation Flow):
+            </h4>
+            <div class="algo-items-grid" id="linear-items-grid"></div>
+
+            <!-- Pseudocode & Theoretical Complexity Analysis -->
+            <div class="theory-grid-2col">
+              <div class="theory-card">
+                <h4><span>📜</span> Linear Search Pseudocode Trace</h4>
+                <div class="pseudocode-box" id="linear-pseudocode"></div>
+              </div>
+
+              <div class="theory-card">
+                <h4><span>📊</span> Asymptotic Complexity Analysis</h4>
+                <table class="complexity-table">
+                  <tbody>
+                    <tr>
+                      <td><strong>Best Case Time:</strong></td>
+                      <td><span class="badge-complexity badge-o1">O(1)</span></td>
+                      <td>Occurs when target is at index 0.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Average Case Time:</strong></td>
+                      <td><span class="badge-complexity badge-on">O(n/2) ≈ O(n)</span></td>
+                      <td>Target randomly distributed across array.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Worst Case Time:</strong></td>
+                      <td><span class="badge-complexity badge-on">O(n)</span></td>
+                      <td>Target is at the final index or absent.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Space Complexity:</strong></td>
+                      <td><span class="badge-complexity badge-o1">O(1)</span></td>
+                      <td>In-place sequential pointer incrementation.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Prerequisite:</strong></td>
+                      <td colspan="2">None. Operates directly on unsorted datasets.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------------
+             SECTION B: BINARY SEARCH VISUALIZER
+             -------------------------------------------------------- -->
+        <div class="algo-section" id="section-binary">
+          <div class="visualizer-card">
+            <!-- Controls Bar -->
+            <div class="vis-controls-header">
+              <div class="vis-search-group">
+                <input type="text" id="binary-search-input" placeholder="Type job title to search in Binary mode...">
+                <button class="btn-ctrl btn-ctrl-primary" id="btn-bin-start-search">Inspect Job</button>
+              </div>
+
+              <div class="vis-btn-row">
+                <button class="btn-ctrl" id="btn-bin-prev" title="Step Backward">⏮ Prev</button>
+                <button class="btn-ctrl btn-ctrl-primary" id="btn-bin-play">▶ Play</button>
+                <button class="btn-ctrl" id="btn-bin-next" title="Step Forward">⏭ Next</button>
+                <button class="btn-ctrl" id="btn-bin-reset" title="Reset to Start">↺ Reset</button>
+
+                <div class="speed-control-wrapper">
+                  <span>Speed:</span>
+                  <input type="range" id="binary-speed-slider" class="speed-slider" min="300" max="1800" step="100" value="700">
+                  <span id="binary-speed-val">700ms</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="presets-row" id="binary-presets">
+              <span class="preset-label">Quick Test Cases:</span>
+              <button class="preset-chip" data-preset="best">🎯 Best Case (Mid Element)</button>
+              <button class="preset-chip" data-preset="worst">⏳ Worst Case (Leaf/Edge)</button>
+              <button class="preset-chip" data-preset="notfound">❌ Absent Case (Not Found)</button>
+              <button class="preset-chip" data-preset="random">🎲 Random Job Record</button>
+            </div>
+
+            <!-- Terminal Status Message -->
+            <div class="algo-status-terminal">
+              <div class="terminal-title-bar">
+                <div class="terminal-dots">
+                  <span class="term-dot dot-red"></span>
+                  <span class="term-dot dot-yellow"></span>
+                  <span class="term-dot dot-green"></span>
+                </div>
+                <span>Binary Search Execution Console • Divide &amp; Conquer Halving</span>
+              </div>
+              <div id="binary-log-message">Ready to initialize search...</div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="vis-progress-track">
+              <div class="vis-progress-fill" id="bin-progress-bar"></div>
+            </div>
+
+            <!-- Metrics Counters -->
+            <div class="vis-stats-row">
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Comparisons Made</div>
+                <div class="vis-stat-val text-binary" id="bin-stat-comparisons">0</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Low (L)</div>
+                <div class="vis-stat-val" style="color:#3b82f6;" id="bin-stat-low">#0</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Mid (M)</div>
+                <div class="vis-stat-val" style="color:#f59e0b;" id="bin-stat-mid">—</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">High (H)</div>
+                <div class="vis-stat-val" style="color:#8b5cf6;" id="bin-stat-high">#35</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Step Sequence</div>
+                <div class="vis-stat-val" id="bin-stat-step-num">0 / 0</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Search Space</div>
+                <div class="vis-stat-val" id="bin-stat-remaining">36 items</div>
+              </div>
+              <div class="vis-stat-box">
+                <div class="vis-stat-title">Time Complexity</div>
+                <div class="vis-stat-val badge-complexity badge-ologn">O(log n)</div>
+              </div>
+            </div>
+
+            <!-- Array Grid Container -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-secondary);">
+                Alphabetically Sorted Dataset (A-Z) with Pointer Badges:
+              </h4>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-cyan);">
+                Sorted Requirement Satisfied ✓
+              </span>
+            </div>
+            <div class="algo-items-grid" id="binary-items-grid"></div>
+
+            <!-- Pseudocode & Theoretical Complexity Analysis -->
+            <div class="theory-grid-2col">
+              <div class="theory-card">
+                <h4><span>📜</span> Binary Search Pseudocode Trace</h4>
+                <div class="pseudocode-box" id="binary-pseudocode"></div>
+              </div>
+
+              <div class="theory-card">
+                <h4><span>📊</span> Divide &amp; Conquer Complexity Proof</h4>
+                <table class="complexity-table">
+                  <tbody>
+                    <tr>
+                      <td><strong>Best Case Time:</strong></td>
+                      <td><span class="badge-complexity badge-o1">O(1)</span></td>
+                      <td>Target is precisely the first middle element.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Average Case Time:</strong></td>
+                      <td><span class="badge-complexity badge-ologn">O(log₂ n)</span></td>
+                      <td>Search interval halved during each step.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Worst Case Time:</strong></td>
+                      <td><span class="badge-complexity badge-ologn">O(log₂ n)</span></td>
+                      <td>Max \(\lceil\log_2(36)\rceil + 1 = 6\) comparisons!</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Space Complexity:</strong></td>
+                      <td><span class="badge-complexity badge-o1">O(1)</span></td>
+                      <td>Iterative execution requires constant memory.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Mandatory Prerequisite:</strong></td>
+                      <td colspan="2">Dataset must be sorted beforehand (\(O(n \log n)\)).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------------
+             SECTION C: ALGORITHM COMPARISON & RACE WORKBENCH
+             -------------------------------------------------------- -->
+        <div class="algo-section" id="section-compare">
+          <div class="compare-dashboard-card">
+            <div class="vis-controls-header">
+              <div class="vis-search-group">
+                <input type="text" id="compare-search-input" placeholder="Select job title to compare both algorithms...">
+                <button class="btn-ctrl btn-ctrl-primary" id="btn-run-comparison">Benchmark Algorithms</button>
+              </div>
+
+              <div class="presets-row" id="compare-presets" style="margin-bottom:0;">
+                <button class="preset-chip" data-preset="worst">Last Job (Worst Case)</button>
+                <button class="preset-chip" data-preset="notfound">Absent Target</button>
+                <button class="preset-chip" data-preset="random">Random Target</button>
+              </div>
+            </div>
+
+            <!-- Winner Banner -->
+            <div class="metrics-winner-banner">
+              <div class="banner-left">
+                <h4>Benchmarking Target: <span id="cmp-target-title">"Software Development Engineer - I (SDE-1)"</span></h4>
+                <p id="cmp-verdict-text">Calculating comparative metrics across linear scan and binary split...</p>
+              </div>
+              <div class="banner-badges">
+                <div class="stat-winner-pill" id="cmp-efficiency-badge">--x fewer comparisons</div>
+              </div>
+            </div>
+
+            <!-- Comparative Bar Chart Visualizer -->
+            <div class="comparison-bar-visual" id="comparison-bar-visual"></div>
+
+            <!-- Side-by-Side Metrics Table -->
+            <table class="side-by-side-table">
+              <thead>
+                <tr>
+                  <th>Performance Metric</th>
+                  <th class="text-linear">Linear Search</th>
+                  <th class="text-binary">Binary Search</th>
+                  <th>Advantage / Factor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total Comparisons Made</strong></td>
+                  <td class="text-linear" id="cmp-linear-comparisons">--</td>
+                  <td class="text-binary" id="cmp-binary-comparisons">--</td>
+                  <td><span class="badge-growth-win" id="cmp-reduction-badge">--% reduction</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Microbenchmark Avg Execution Time</strong></td>
+                  <td id="cmp-linear-time">-- ms</td>
+                  <td id="cmp-binary-time">-- ms</td>
+                  <td>Binary search avoids traversing redundant memory</td>
+                </tr>
+                <tr>
+                  <td><strong>Theoretical Asymptotic Complexity</strong></td>
+                  <td><span class="badge-complexity badge-on">O(n)</span></td>
+                  <td><span class="badge-complexity badge-ologn">O(log n)</span></td>
+                  <td>Logarithmic efficiency scales exponentially better</td>
+                </tr>
+                <tr>
+                  <td><strong>Auxiliary Space Complexity</strong></td>
+                  <td><span class="badge-complexity badge-o1">O(1)</span></td>
+                  <td><span class="badge-complexity badge-o1">O(1)</span></td>
+                  <td>Both algorithms use constant extra memory</td>
+                </tr>
+                <tr>
+                  <td><strong>Prerequisite Requirement</strong></td>
+                  <td>Works on unsorted lists</td>
+                  <td>Requires sorted sequence \(O(n \log n)\)</td>
+                  <td>Ideal when records are sorted once and queried often</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Dual Algorithm Race Mode Simulator -->
+            <div class="race-simulator-wrapper">
+              <div class="race-header">
+                <div>
+                  <h4 style="font-size:1.15rem; font-weight:800;">🏎️ Live Synchronized Algorithm Race Simulator</h4>
+                  <p style="font-size:0.85rem; color:var(--text-secondary);">Watch both algorithms run side-by-side on the identical target simultaneously.</p>
+                </div>
+                <div class="vis-btn-row">
+                  <button class="btn-ctrl btn-ctrl-primary" id="btn-race-play">🏁 Start Dual Race</button>
+                  <button class="btn-ctrl" id="btn-race-reset">↺ Reset Race</button>
+                </div>
+              </div>
+
+              <div class="race-grid-dual">
+                <!-- Left: Linear Race Lane -->
+                <div class="race-lane">
+                  <div class="race-lane-header">
+                    <span class="text-linear">Linear Search (Sequential)</span>
+                    <span id="race-lin-comp-val">0 comps</span>
+                  </div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.75rem;" id="race-lin-status-val">Waiting...</div>
+                  <div class="race-mini-grid" id="race-linear-grid"></div>
+                </div>
+
+                <!-- Right: Binary Race Lane -->
+                <div class="race-lane">
+                  <div class="race-lane-header">
+                    <span class="text-binary">Binary Search (Divide &amp; Conquer)</span>
+                    <span id="race-bin-comp-val">0 comps</span>
+                  </div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.75rem;" id="race-bin-status-val">Waiting...</div>
+                  <div class="race-mini-grid" id="race-binary-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mathematical Asymptotic Growth Scale Table -->
+            <div style="margin-top:2.5rem;">
+              <h4 style="font-size:1.2rem; font-weight:800; margin-bottom:0.5rem;">
+                📈 Asymptotic Scalability Table: \(O(n)\) vs \(O(\log_2 n)\)
+              </h4>
+              <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:1rem;">
+                Demonstrating why enterprise search engines (e.g. LinkedIn, Indeed, Google) rely on sorted B-Trees 
+                and binary principles rather than linear scans as posting datasets scale.
+              </p>
+
+              <div class="growth-table-wrapper">
+                <table class="growth-table">
+                  <thead>
+                    <tr>
+                      <th>Input Size (n)</th>
+                      <th>Linear (Avg: n/2)</th>
+                      <th class="text-linear">Linear (Worst: n)</th>
+                      <th>Binary (Avg: log₂ n)</th>
+                      <th class="text-binary">Binary (Worst: ⌈log₂ n⌉ + 1)</th>
+                      <th>Speedup Factor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="growth-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 4: SAVED JOBS PAGE
+         ============================================================ -->
+    <section class="page-view" id="view-saved">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Your Bookmarks</span>
+          <h2 class="section-title">Saved Job Opportunities</h2>
+          <p class="section-desc">Keep track of vacancies you wish to review and apply to later.</p>
+        </div>
+
+        <div id="saved-jobs-empty" class="no-results-state" style="display:none;">
+          <div class="no-results-icon">⭐</div>
+          <h3 class="no-results-title">No Saved Jobs Yet</h3>
+          <p class="no-results-desc">Click the star icon (☆) on any job card to save it here for quick reference.</p>
+          <a href="#jobs" class="btn-primary" data-nav="jobs">Browse Vacancies</a>
+        </div>
+
+        <div class="jobs-grid" id="saved-jobs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 5: ABOUT PROJECT PAGE
+         ============================================================ -->
+    <section class="page-view" id="view-about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Project Documentation</span>
+          <h2 class="section-title">About JOBHUNT DAA System</h2>
+          <p class="section-desc">Academic report and engineering design rationale for the B.Tech DAA submission.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Main Content -->
+          <div class="about-main">
+            <div class="about-card">
+              <h3><span>🎯</span> Project Introduction</h3>
+              <p>
+                <strong>JOBHUNT</strong> is an interactive web-based job discovery system developed as a 
+                capstone assignment for the <strong>Design and Analysis of Algorithms (DAA)</strong> course. 
+                The system bridges theoretical algorithmic concepts with production software engineering by 
+                demonstrating the direct behavioral impact of <strong>Linear Search</strong> and <strong>Binary Search</strong> 
+                algorithms across rich job vacancy records.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3><span>⚠️</span> Problem Statement</h3>
+              <p>
+                Modern recruitment platforms process millions of postings and queries per second. 
+                Naive sequential searches (Linear Search) suffer from linear time complexity \(O(n)\), 
+                causing prohibitive query latency, high CPU utilization, and system degradation as database size \(n\) expands. 
+                There is a critical academic and practical need to illustrate how data organization (sorting) combined with 
+                divide-and-conquer searching (Binary Search) achieves \(O(\log n)\) scalability.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3><span>💡</span> Existing System vs. Proposed DAA System</h3>
+              <ul class="about-list">
+                <li>
+                  <strong>Existing Traditional Systems:</strong> Brute-force sequential scanning across records without 
+                  indexing. For \(n = 1,000,000\) records, a linear scan requires up to \(1,000,000\) comparisons.
+                </li>
+                <li>
+                  <strong>Proposed DAA System:</strong> Pre-sorting data alphabetically by search keys and executing 
+                  Binary Search, pruning the search space by half (\(50\%\)) at every iteration. For \(n = 1,000,000\) records, 
+                  Binary Search requires at most <strong>20 comparisons</strong>, yielding an astonishing <strong>50,000x</strong> 
+                  reduction in search workload!
+                </li>
+              </ul>
+            </div>
+
+            <div class="about-card">
+              <h3><span>🛠️</span> Technologies &amp; Architecture</h3>
+              <p>The platform is architected using clean, modular, and maintainable standards:</p>
+              <div class="tech-badge-container">
+                <span class="tech-badge">HTML5 Semantic Elements</span>
+                <span class="tech-badge">Modern CSS3 (Flexbox, Grid &amp; Variables)</span>
+                <span class="tech-badge">Vanilla ES6+ JavaScript</span>
+                <span class="tech-badge">Client-side LocalStorage Engine</span>
+                <span class="tech-badge">SVG Vector Visualizers</span>
+                <span class="tech-badge">Asymptotic Analysis Modules</span>
+              </div>
+            </div>
+
+            <div class="about-card">
+              <h3><span>🌐</span> Real-World Industry Applications</h3>
+              <ul class="about-list">
+                <li><strong>Database B+ Tree Indexes:</strong> Relational databases (PostgreSQL, Oracle, MySQL) construct multi-level balanced search trees rooted in binary search principles to locate indexed records in milliseconds.</li>
+                <li><strong>Applicant Tracking Systems (ATS):</strong> High-volume hiring software (Workday, Greenhouse) indexes resumes and job profiles to execute sub-second skill matching.</li>
+                <li><strong>Autocomplete &amp; Lexicographical Dictionaries:</strong> Search engines utilize binary search over sorted term dictionaries to auto-complete search phrases.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Academic Sidebar Meta -->
+          <aside class="about-sidebar">
+            <div class="project-meta-box">
+              <h4 style="font-size:1.1rem; font-weight:800; margin-bottom:1.25rem;">Academic Project Details</h4>
+
+              <div class="meta-info-row">
+                <div class="meta-title">Project Title</div>
+                <div class="meta-val">JOBHUNT – Job Vacancy Search System</div>
+              </div>
+
+              <div class="meta-info-row">
+                <div class="meta-title">Course / Subject</div>
+                <div class="meta-val">Design &amp; Analysis of Algorithms (DAA)</div>
+              </div>
+
+              <div class="meta-info-row">
+                <div class="meta-title">Degree Program</div>
+                <div class="meta-val">B.Tech Computer Science &amp; Engineering</div>
+              </div>
+
+              <div class="meta-info-row">
+                <div class="meta-title">Core Algorithms</div>
+                <div class="meta-val">Linear Search \(O(n)\), Binary Search \(O(\log n)\)</div>
+              </div>
+
+              <div class="meta-info-row">
+                <div class="meta-title">Dataset Size</div>
+                <div class="meta-val">36 Realistic Job Records</div>
+              </div>
+
+              <div class="meta-info-row">
+                <div class="meta-title">Academic Year</div>
+                <div class="meta-val">2026 - 2027</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 6: CONTACT PAGE
+         ============================================================ -->
+    <section class="page-view" id="view-contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact &amp; Support</h2>
+          <p class="section-desc">Have questions regarding the algorithm implementations or job submissions? Reach out to us.</p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Form -->
+          <div class="contact-card">
+            <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:1.5rem;">Send a Message</h3>
+            <form id="contact-page-form">
+              <div class="form-group">
+                <label for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" placeholder="student@college.edu" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" placeholder="DAA Project Inquiry / Feedback">
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message *</label>
+                <textarea id="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width:100%;">
+                <span>Submit Message</span> 📤
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Details Card -->
+          <div class="contact-info-card">
+            <div>
+              <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:1.5rem;">Department Info</h3>
+
+              <div class="contact-detail-item">
+                <div class="contact-icon-bubble">🏛️</div>
+                <div>
+                  <h4 style="font-size:1rem; font-weight:700;">Department</h4>
+                  <p style="font-size:0.9rem; color:var(--text-secondary);">Department of Computer Science &amp; Engineering</p>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="contact-icon-bubble">📍</div>
+                <div>
+                  <h4 style="font-size:1rem; font-weight:700;">Lab Location</h4>
+                  <p style="font-size:0.9rem; color:var(--text-secondary);">Algorithms &amp; Advanced Computing Laboratory</p>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="contact-icon-bubble">✉️</div>
+                <div>
+                  <h4 style="font-size:1rem; font-weight:700;">Email</h4>
+                  <p style="font-size:0.9rem; color:var(--text-secondary);">daa-project@college.edu</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--bg-tertiary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <h4 style="font-size:0.95rem; font-weight:700; color:var(--primary); margin-bottom:0.25rem;">Project Evaluation</h4>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">
+                Developed for the B.Tech Data Structures and Algorithms assignment submission.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==============================================================
+       MODALS: JOB DETAILS MODAL
+       ============================================================== -->
+  <div class="modal-overlay" id="job-details-modal">
+    <div class="modal-container">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+
+      <div class="modal-header-hero">
+        <div class="modal-logo" id="modal-company-logo">G</div>
+        <div>
+          <h2 class="modal-title-h2" id="modal-job-title">AI Research Scientist</h2>
+          <p class="job-card-company" id="modal-job-company">Google <span class="verified-icon">✓</span></p>
+        </div>
+      </div>
+
+      <div class="job-meta-row" style="margin-bottom: 1.5rem;">
+        <span class="meta-item"><span class="meta-icon">📍</span> <span id="modal-job-location">Bengaluru</span></span>
+        <span class="meta-item"><span class="meta-icon">💰</span> <strong id="modal-job-salary">₹32 - ₹48 LPA</strong></span>
+        <span class="meta-item"><span class="meta-icon">💼</span> <span id="modal-job-exp">3-6 years</span></span>
+        <span class="meta-item"><span class="meta-icon">🏢</span> <span id="modal-job-type">Hybrid</span></span>
+        <span class="meta-item"><span class="meta-icon">🏷️</span> <span id="modal-job-category">AI &amp; Data Science</span></span>
+      </div>
+
+      <h4 class="modal-section-title">Job Overview</h4>
+      <p id="modal-job-desc" style="color:var(--text-secondary); line-height:1.6;"></p>
+
+      <h4 class="modal-section-title">Key Responsibilities</h4>
+      <ul class="about-list" id="modal-responsibilities-list"></ul>
+
+      <h4 class="modal-section-title">Required Skills &amp; Competencies</h4>
+      <div class="job-skills-row" id="modal-skills-list"></div>
+
+      <h4 class="modal-section-title">Eligibility Criteria</h4>
+      <p id="modal-job-eligibility" style="color:var(--text-secondary); line-height:1.6; font-size:0.95rem;"></p>
+
+      <div class="modal-actions-bar">
+        <button class="btn-primary" id="btn-modal-apply" style="flex:1;">
+          Apply Now 🚀
+        </button>
+        <button class="btn-secondary" id="btn-modal-inspect-algo" title="Open in Algorithm Visualizer">
+          Inspect in DAA Lab 🔍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       MODALS: QUICK APPLY MODAL
+       ============================================================== -->
+  <div class="modal-overlay" id="quick-apply-modal">
+    <div class="modal-container" style="max-width: 520px;">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:0.35rem;">Quick Application</h2>
+      <p id="apply-modal-job-title" style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem;"></p>
+
+      <form id="quick-apply-form">
+        <div class="form-group">
+          <label for="applicant-name">Candidate Name *</label>
+          <input type="text" id="applicant-name" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-email">Email Address *</label>
+          <input type="email" id="applicant-email" placeholder="john.doe@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-phone">Contact Number *</label>
+          <input type="tel" id="applicant-phone" placeholder="+91 9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-ctc">Expected Package (in LPA)</label>
+          <input type="text" id="applicant-ctc" placeholder="e.g. 24 LPA">
+        </div>
+
+        <div class="form-group">
+          <label for="applicant-cover">Brief Cover Note / Portfolio Link</label>
+          <textarea id="applicant-cover" rows="3" placeholder="Tell us why you are a great match or paste your GitHub profile..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">
+          Submit Application 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-notification-container"></div>
+
+  <!-- ==============================================================
+       FOOTER
+       ============================================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 1rem;">
+          <span class="logo-badge">JH</span>
+          <span>JOB<span class="logo-accent">HUNT</span></span>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.6; max-width:320px;">
+          A professional job vacancy search system demonstrating the empirical complexity and execution of 
+          Linear Search and Binary Search algorithms.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-list">
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#jobs" data-nav="jobs">Find Jobs</a></li>
+          <li><a href="#algorithms" data-nav="algorithms">DAA Algorithm Lab</a></li>
+          <li><a href="#saved" data-nav="saved">Saved Jobs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Academic</h4>
+        <ul class="footer-links-list">
+          <li><a href="#about" data-nav="about">Problem Statement</a></li>
+          <li><a href="#about" data-nav="about">Proposed System</a></li>
+          <li><a href="#algorithms" data-nav="algorithms">Asymptotic Proofs</a></li>
+          <li><a href="#contact" data-nav="contact">College CSE Dept</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>DAA Algorithms</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+          Linear Search \(O(n)\) vs Binary Search \(O(\log n)\). Verified on 36 realistic job vacancies.
+        </p>
+        <span class="badge-growth-win" style="display:inline-block; font-size:0.8rem;">
+          ⚡ Logarithmic Efficiency Demonstrated
+        </span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 JOBHUNT – College DAA Academic Project. All rights reserved.</div>
+      <div>Designed for B.Tech Computer Science &amp; Engineering DAA Presentation</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
